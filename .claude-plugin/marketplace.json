@@ -1,0 +1,11 @@
+{
+  "name": "kredit-mcp",
+  "owner": { "name": "dhiepraaa" },
+  "plugins": [
+    {
+      "name": "kredit-mcp",
+      "source": "./",
+      "description": "Panel sisa kredit Claude, Creative Claw, dan ElevenLabs, dicek tiap 60 detik"
+    }
+  ]
+}
