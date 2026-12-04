@@ -105,6 +105,10 @@ const bar = (ratio: number, width = 20) => {
   const full = Math.max(ratio > 0 ? 1 : 0, Math.min(width, Math.round(ratio * width)))
   return '█'.repeat(full) + '░'.repeat(width - full)
 }
+// Kolom nama selebar tetap (huruf mono) supaya semua bar mulai di kolom yang sama.
+const NAME_COL = 12
+const LOG_COL = 20
+const fit = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s.padEnd(n, ' '))
 const textOf = (r: { content: { text?: string }[]; isError?: boolean }) =>
   r.content.map(b => b.text ?? '').join('\n')
 
@@ -522,11 +526,9 @@ export const register: Register = on => {
               color: C.teal,
             },
           ].map(row => (
-            <Box key={row.name} flexDirection="row" justifyContent="space-between" alignItems="center" gap="sm">
-              <Box flexDirection="row" gap="xs" width={14}>
-                <Text color={C.teal}>●</Text>
-                <Text color={C.text} size="caption" bold>{row.name}</Text>
-              </Box>
+            <Box key={row.name} flexDirection="row" alignItems="center" gap="sm">
+              <Text mono color={C.teal}>●</Text>
+              <Text mono color={C.text} bold>{fit(row.name, NAME_COL)}</Text>
               <Bar ratio={row.ratio} color={row.color} width={small} />
               <Text color={row.color} size="caption" bold>{row.value}</Text>
             </Box>
@@ -540,11 +542,9 @@ export const register: Register = on => {
             const color = u.isOutside ? C.amber : C.blue
             const who = u.isOutside ? `${u.svc === 'cc' ? 'Creative Claw' : 'ElevenLabs'} · luar Claude` : u.what
             return (
-              <Box key={`${u.at}-${u.svc}`} flexDirection="row" justifyContent="space-between" alignItems="center" gap="sm">
-                <Box flexDirection="row" gap="xs" width={18}>
-                  <Text color={color}>●</Text>
-                  <Text color={C.text} size="caption" bold wrap="truncate-end">{who}</Text>
-                </Box>
+              <Box key={`${u.at}-${u.svc}`} flexDirection="row" alignItems="center" gap="sm">
+                <Text mono color={color}>●</Text>
+                <Text mono color={C.text} bold>{fit(who.replace(/^Creative Claw/, 'CC').replace(/^ElevenLabs/, 'EL'), LOG_COL)}</Text>
                 <Bar ratio={u.cost / maxCost} color={color} width={small} />
                 <Text color={color} size="caption" bold>
                   {clock(u.at).slice(0, 5)} · −{ribuan(u.cost)} {u.svc === 'cc' ? 'kr' : 'kar'}

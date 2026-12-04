@@ -85,7 +85,7 @@ test('panel menampilkan saldo Creative Claw dan ElevenLabs', async ($, on) => {
   cc = 80
   await clock.advance(61_000)
   const ui2 = await $.ui.mount({ ...PANE, surface: 'desktop' })
-  expect((await ui2.find({ type: 'Text', text: /luar Claude/ }))?.text).toBe('Creative Claw · luar Claude')
+  expect((await ui2.find({ type: 'Text', text: /luar Claude/ }))?.text.trimEnd()).toBe('CC · luar Claude')
   await ui2.unmount()
 
   const chip = await $.ui.mount({
