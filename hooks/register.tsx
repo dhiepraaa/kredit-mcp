@@ -252,7 +252,6 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const started = await next(e)
     await $.command.register({ name: 'kredit-mcp', description: 'Buka panel sisa kredit MCP' })
-    void $.ui.open({ id: PANE, title: TITLE })
     void refresh($).catch(() => undefined)
     $.clock.every(POLL_MS, () => void refresh($).catch(() => undefined))
     $.clock.every(15_000, () => void update($, tick, t => t + 1).catch(() => undefined))

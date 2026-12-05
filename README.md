@@ -27,7 +27,7 @@ Semua angka dibaca dari akun Anda sendiri dan disimpan lokal. Mod ini tidak meng
 /plugin install kredit-mcp --marketplace dhiepraaa/kredit-mcp
 ```
 
-Jawab `y` untuk menambahkan marketplace, lalu pilih cakupan pemasangan. Panel terbuka sendiri di sesi berikutnya.
+Jawab `y` untuk menambahkan marketplace, lalu pilih cakupan pemasangan. Panel tidak terbuka sendiri: buka dengan `/kredit-mcp` atau lewat menu klik kanan. Chip saldo dan notifikasi tetap aktif tanpa membuka panel.
 
 ## Lisensi
 
